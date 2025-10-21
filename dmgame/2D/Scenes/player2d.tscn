@@ -1,0 +1,99 @@
+[gd_scene load_steps=14 format=3 uid="uid://c5kplnsqlsnw7"]
+
+[ext_resource type="Script" uid="uid://d04616i4d7sy" path="res://2D/Scripts/player_2d.gd" id="1_i6vkm"]
+[ext_resource type="SpriteFrames" uid="uid://crtuarykevj2e" path="res://2D/Assets/playerSpriteFrames.tres" id="2_ra6vl"]
+[ext_resource type="Texture2D" uid="uid://ikbhe6orucq7" path="res://2D/Assets/gun2d.png" id="3_ndhjs"]
+[ext_resource type="AudioStream" uid="uid://ctkaln324hmd7" path="res://2D/Audio/sndShoot1.wav" id="4_671jb"]
+[ext_resource type="AudioStream" uid="uid://d1pd0v7sm3sb6" path="res://2D/Audio/collect.wav" id="5_v15d3"]
+[ext_resource type="AudioStream" uid="uid://by5h3qd78t3rx" path="res://2D/Audio/hit.wav" id="6_v86vk"]
+
+[sub_resource type="Gradient" id="Gradient_671jb"]
+offsets = PackedFloat32Array(0.628571, 0.682143)
+colors = PackedColorArray(0, 0, 0, 0.470588, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v15d3"]
+gradient = SubResource("Gradient_671jb")
+height = 36
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i6vkm"]
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvy8b"]
+radius = 32.0
+
+[sub_resource type="Gradient" id="Gradient_ndhjs"]
+offsets = PackedFloat32Array(0.578571, 0.721429)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_671jb"]
+gradient = SubResource("Gradient_ndhjs")
+width = 12
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Curve" id="Curve_ndhjs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.496689, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+wall_min_slide_angle = 0.523599
+script = ExtResource("1_i6vkm")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 16)
+texture = SubResource("GradientTexture2D_v15d3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("2_ra6vl")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i6vkm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CollectArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectArea"]
+shape = SubResource("CircleShape2D_xvy8b")
+
+[node name="AimPivot" type="Marker2D" parent="."]
+
+[node name="GunSprite" type="Sprite2D" parent="AimPivot"]
+position = Vector2(64, 0)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_ndhjs")
+
+[node name="ShootParticles" type="CPUParticles2D" parent="AimPivot"]
+position = Vector2(92, -14)
+emitting = false
+texture = SubResource("GradientTexture2D_671jb")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+particle_flag_align_y = true
+gravity = Vector2(0, 0)
+initial_velocity_min = 64.0
+initial_velocity_max = 96.0
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_ndhjs")
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_671jb")
+
+[node name="CollectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_v15d3")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_v86vk")
+
+[connection signal="area_entered" from="CollectArea" to="." method="_on_collect_area_area_entered"]
+[connection signal="body_entered" from="CollectArea" to="." method="_on_collect_area_body_entered"]

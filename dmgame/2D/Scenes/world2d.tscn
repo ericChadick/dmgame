@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=4 uid="uid://p6rj2j7gx6hc"]
+
+[ext_resource type="PackedScene" uid="uid://c5kplnsqlsnw7" path="res://2D/Scenes/player2d.tscn" id="1_f26i2"]
+[ext_resource type="TileSet" uid="uid://b3fieprg176yq" path="res://2D/Assets/tileset.tres" id="2_jlgru"]
+[ext_resource type="PackedScene" uid="uid://rurywqv0lvap" path="res://2D/Scenes/coin2d.tscn" id="3_jsg28"]
+[ext_resource type="PackedScene" uid="uid://ch1oc1wyhifk8" path="res://Main/input_handler.tscn" id="3_xf355"]
+[ext_resource type="PackedScene" uid="uid://b0qjg5utmg4bs" path="res://Main/player_ui.tscn" id="4_d3any"]
+[ext_resource type="PackedScene" uid="uid://dwx50d4svrqcq" path="res://2D/Scenes/enemy2d.tscn" id="5_frb75"]
+[ext_resource type="Texture2D" uid="uid://b7rl4ped3supx" path="res://icon.svg" id="6_fhvfn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frb75"]
+size = Vector2(128, 128)
+
+[node name="World" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PlayerUI" parent="CanvasLayer" instance=ExtResource("4_d3any")]
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" parent="." instance=ExtResource("1_f26i2")]
+
+[node name="TileMap" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD9////AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD//wQAAQAAAAAAAAAAAAQAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAAAAQAAAAAAAAAIAP//AQAAAAAAAAAIAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAADAP7/AQAAAAAAAAD9/wQAAQAAAAAAAAD+/wQAAQAAAAAAAAAIAAQAAQAAAAAAAAD+////AQABAAAAAAAHAP//AQABAAAAAFAHAAMAAQABAAAAADABAAIAAQABAAAAADADAAIAAQABAAAAAGACAAMAAQAAAAAAAAACAAIAAQAAAAAAAAABAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAFAP//AQABAAAAAAADAP//AQABAAAAABAEAP//AQAAAAAAAAA=")
+tile_set = ExtResource("2_jlgru")
+
+[node name="Coin" parent="." instance=ExtResource("3_jsg28")]
+position = Vector2(610, 107)
+
+[node name="Coin2" parent="." instance=ExtResource("3_jsg28")]
+position = Vector2(780, 56)
+
+[node name="Coin3" parent="." instance=ExtResource("3_jsg28")]
+position = Vector2(734, 230)
+
+[node name="Coin4" parent="." instance=ExtResource("3_jsg28")]
+position = Vector2(628, 285)
+
+[node name="Enemy" parent="." instance=ExtResource("5_frb75")]
+position = Vector2(324, 163)
+
+[node name="InputHandler" parent="." instance=ExtResource("3_xf355")]
+
+[node name="TestCollider" type="Sprite2D" parent="."]
+position = Vector2(314, -2)
+texture = ExtResource("6_fhvfn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="TestCollider"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestCollider/StaticBody2D"]
+shape = SubResource("RectangleShape2D_frb75")

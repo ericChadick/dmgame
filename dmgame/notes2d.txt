@@ -1,0 +1,14 @@
+  ___  _____  
+ |__ \|  __ \ 
+	) | |  | |
+   / /| |  | |
+  / /_| |__| |
+ |____|_____/ 
+			  
+//////////////////////////////////////////////////////////////////////////////////////////
+Tips
+	The tileset resource creates two new tabs in the console/bottom tab area
+	named Tileset and Tilemap
+	"Tileset" - allows you to define properties of the tileset
+	"Tilemap" - is where you actually draw the tiles in the game world (swap to 2D viewport)
+	

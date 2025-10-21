@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ch1oc1wyhifk8"]
+
+[ext_resource type="Script" uid="uid://dewbs6pjt143w" path="res://Main/input_handler.gd" id="1_raemf"]
+
+[node name="InputHandler" type="Node"]
+script = ExtResource("1_raemf")

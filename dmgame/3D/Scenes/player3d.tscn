@@ -1,0 +1,91 @@
+[gd_scene load_steps=14 format=3 uid="uid://hcqbl5ms733o"]
+
+[ext_resource type="Script" uid="uid://cmtotounbjfw7" path="res://3D/Scripts/player_3d.gd" id="1_aohbo"]
+[ext_resource type="AudioStream" uid="uid://ctkaln324hmd7" path="res://2D/Audio/sndShoot1.wav" id="2_onp4k"]
+[ext_resource type="AudioStream" uid="uid://d1pd0v7sm3sb6" path="res://2D/Audio/collect.wav" id="3_11qyb"]
+[ext_resource type="AudioStream" uid="uid://duj7nf2vnxmld" path="res://3D/Audio/hit.wav" id="4_11qyb"]
+
+[sub_resource type="Curve" id="Curve_onp4k"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_11qyb"]
+curve = SubResource("Curve_onp4k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tdrtn"]
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+spread = 25.0
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_11qyb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sy4m6"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_grw2m"]
+material = SubResource("StandardMaterial3D_sy4m6")
+radius = 0.05
+height = 0.6
+radial_segments = 4
+rings = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q0wav"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aohbo"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aohbo"]
+radius = 1.25
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_onp4k"]
+radius = 0.8
+
+[node name="Player" type="CharacterBody3D"]
+wall_min_slide_angle = 0.785398
+script = ExtResource("1_aohbo")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="ShootPoint" type="Marker3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.382552, -0.3598, -0.665743)
+
+[node name="ShootParticles" type="GPUParticles3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.382552, -0.494423, -0.665743)
+emitting = false
+amount = 6
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_tdrtn")
+draw_pass_1 = SubResource("SphereMesh_grw2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_q0wav")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_aohbo")
+
+[node name="CollectArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollectArea"]
+shape = SubResource("SphereShape3D_aohbo")
+
+[node name="Hitbox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+shape = SubResource("CapsuleShape3D_onp4k")
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_onp4k")
+
+[node name="CollectSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_11qyb")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_11qyb")
+
+[connection signal="area_entered" from="CollectArea" to="." method="_on_collect_area_area_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

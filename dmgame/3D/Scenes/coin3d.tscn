@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://4g5omwpt48n2"]
+
+[ext_resource type="Texture2D" uid="uid://di4rfvcc6ghx" path="res://3D/Assets/sparkle.png" id="1_iie25"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r1ij0"]
+radius = 1.5
+
+[sub_resource type="Curve" id="Curve_iie25"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.496241, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_r1ij0"]
+curve = SubResource("Curve_iie25")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iie25"]
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_r1ij0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6prch"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_iie25"]
+material = SubResource("StandardMaterial3D_6prch")
+radius = 0.2
+height = 0.4
+radial_segments = 6
+rings = 3
+
+[node name="Coin" type="Area3D" groups=["collectible"]]
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+modulate = Color(1, 0.833333, 0, 1)
+billboard = 1
+texture = ExtResource("1_iie25")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_r1ij0")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+visible = false
+amount = 3
+process_material = SubResource("ParticleProcessMaterial_iie25")
+draw_pass_1 = SubResource("SphereMesh_iie25")

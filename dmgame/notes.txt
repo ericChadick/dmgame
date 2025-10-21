@@ -1,0 +1,51 @@
+  _______ _____ _____   _____ 
+ |__   __|_   _|  __ \ / ____|
+	| |    | | | |__) | (___  
+	| |    | | |  ___/ \___ \ 
+	| |   _| |_| |     ____) |
+	|_|  |_____|_|    |_____/ 
+							  
+////////////////////////////////////////////////////////////////////////////////////////////
+					
+	//////////////////////////SYNTAX//////////////////////////
+	-In Godot, variables don't need to be type defined but it is more proper to do so.
+		Ex. these both will work the exact same way and not give you any errors
+		var speed = 10.0
+		var speed : float = 10.0
+	
+	-Godot does not require you to end lines with a semicolon, but it is good practice
+	
+	-Godot is very specific about line indentation, as functions and statements are not
+		enclosed by curly brackets like in other language {}, instead Godot requires all code
+		related to the function or statement to be indented to the next line
+		Ex. 
+		if isAtDMG:
+			maybeHavingFun = true;
+		else:
+			if !maybeHavingFun:
+				leaving = true;
+	
+	
+	//////////////////////////ONREADY VARIABLES//////////////////////////
+	To quickly add an onready variable(s), select it, 
+	drag and drop it into the script while holding CTRL/Command
+	
+	If you rename an onready variable, to quickly update all references to it in a script
+	use CTRL/Command+R, type in the old name used in "Find", and type the new name in "Replace"
+	
+	//////////////////////////DOCUMENTATION//////////////////////////
+	
+	To look up documentation for functions, variable types, etc. right-click 
+	and click on "Lookup Symbol" in the dropdown list
+	
+	//////////////////////////INPUT//////////////////////////
+	
+	In Project -> Project Settings -> Input Map, you can find the input actions
+	I've defined for this demo, and also add/remove input options from these actions
+	or define your own new input actions
+	
+	//////////////////////////LOADING RESOURCES//////////////////////////
+	
+	To load in resources used by a scene, within the attached script
+	select the resource from the file structure, drag and drop it while
+	holding CTRL/Command into the script area where you define variables

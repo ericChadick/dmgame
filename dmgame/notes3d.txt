@@ -1,0 +1,24 @@
+ ____  _____  
+ |___ \|  __ \ 
+   __) | |  | |
+  |__ <| |  | |
+  ___) | |__| |
+ |____/|_____/ 
+			   
+//////////////////////////////////////////////////////////////////////////////////////////
+Tips
+	To remove/edit/swap out the squiggle effect I have applied to the 3d view
+	go to the Subviewport Container node in the world3d scene,
+	in the material tab 
+
+	To edit 3d particles, you'll primarily be tweaking variables 
+	in the Time, Process Material, and Draw Passes tabs.
+	
+	-In the Time tab, the most important variables are
+	lifetime, one shot, and explosiveness
+	
+	-In the Process Material tab you can edit a wide range of variables
+	related to the speed, direction, scale, color, etc. of the particle
+	
+	-In the Draw Passes tab you can edit/change the model being
+	drawn by the process material and edit its material as well

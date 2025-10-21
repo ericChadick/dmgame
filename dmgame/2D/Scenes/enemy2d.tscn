@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3 uid="uid://dwx50d4svrqcq"]
+
+[ext_resource type="SpriteFrames" uid="uid://pmhaacbuj6li" path="res://2D/Assets/enemySpriteFrames.tres" id="1_m2ihq"]
+[ext_resource type="Script" uid="uid://dgxxmt87wp76x" path="res://2D/Scripts/enemy_2d.gd" id="1_rtlsx"]
+[ext_resource type="AudioStream" uid="uid://by5h3qd78t3rx" path="res://2D/Audio/hit.wav" id="3_crgfo"]
+
+[sub_resource type="Gradient" id="Gradient_671jb"]
+offsets = PackedFloat32Array(0.628571, 0.682143)
+colors = PackedColorArray(0, 0, 0, 0.470588, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m2ihq"]
+gradient = SubResource("Gradient_671jb")
+height = 36
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rtlsx"]
+radius = 24.0
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_rtlsx"]
+length = 320.0
+
+[sub_resource type="Gradient" id="Gradient_rtlsx"]
+offsets = PackedFloat32Array(0.503597, 0.529976)
+colors = PackedColorArray(1, 0.266667, 0, 1, 1, 0.266667, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_crgfo"]
+gradient = SubResource("Gradient_rtlsx")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_rtlsx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.503417, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+motion_mode = 1
+wall_min_slide_angle = 0.523599
+script = ExtResource("1_rtlsx")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 16)
+texture = SubResource("GradientTexture2D_m2ihq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("1_m2ihq")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_rtlsx")
+
+[node name="LineSight" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LineSight"]
+rotation = -1.5708
+shape = SubResource("SeparationRayShape2D_rtlsx")
+
+[node name="HitParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 15
+texture = SubResource("GradientTexture2D_crgfo")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector2(0, 80)
+initial_velocity_min = 64.0
+initial_velocity_max = 96.0
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_rtlsx")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_crgfo")
+
+[connection signal="area_entered" from="LineSight" to="." method="_on_line_sight_area_entered"]
+[connection signal="body_entered" from="LineSight" to="." method="_on_line_sight_body_entered"]

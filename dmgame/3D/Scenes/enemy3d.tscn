@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://pbvelnuotvpb"]
+
+[ext_resource type="Texture2D" uid="uid://c1o6exydvidpu" path="res://2D/Assets/placeholder2d.png" id="1_3fwqc"]
+[ext_resource type="Script" uid="uid://c5qx6m4esb6pf" path="res://3D/Scripts/enemy_3d.gd" id="1_er5b1"]
+[ext_resource type="AudioStream" uid="uid://by5h3qd78t3rx" path="res://2D/Audio/hit.wav" id="3_5rjwh"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_er5b1"]
+radius = 1.0
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
+wall_min_slide_angle = 0.785398
+script = ExtResource("1_er5b1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_er5b1")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 1
+texture = ExtResource("1_3fwqc")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -20)
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_5rjwh")

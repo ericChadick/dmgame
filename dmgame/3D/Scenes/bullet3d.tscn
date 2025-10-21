@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://dimw7wbskap3r"]
+
+[ext_resource type="Script" uid="uid://6lqtusyrrcb3" path="res://3D/Scripts/bullet_3d.gd" id="1_hy2yo"]
+
+[sub_resource type="Gradient" id="Gradient_abx7c"]
+offsets = PackedFloat32Array(0.542857, 0.592857)
+colors = PackedColorArray(0.38, 0.38, 0.38, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hy2yo"]
+gradient = SubResource("Gradient_abx7c")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k8wy8"]
+radius = 0.25
+
+[node name="Bullet" type="Area3D"]
+script = ExtResource("1_hy2yo")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 1
+texture = SubResource("GradientTexture2D_hy2yo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_k8wy8")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

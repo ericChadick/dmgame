@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://pmhaacbuj6li"]
+
+[ext_resource type="Texture2D" uid="uid://c6wgm2avtnxyh" path="res://2D/Assets/gobdead.png" id="1_853wd"]
+[ext_resource type="Texture2D" uid="uid://c1o6exydvidpu" path="res://2D/Assets/placeholder2d.png" id="2_8p1ep"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_853wd")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8p1ep")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]

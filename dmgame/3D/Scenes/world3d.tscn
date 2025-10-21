@@ -1,0 +1,182 @@
+[gd_scene load_steps=27 format=3 uid="uid://dnhja0xuubxt7"]
+
+[ext_resource type="Texture2D" uid="uid://b7rl4ped3supx" path="res://icon.svg" id="1_gjl24"]
+[ext_resource type="Shader" uid="uid://57j6m4t7m467" path="res://3D/Shaders/squiggle.gdshader" id="1_m11fg"]
+[ext_resource type="PackedScene" uid="uid://hcqbl5ms733o" path="res://3D/Scenes/player3d.tscn" id="2_i24qu"]
+[ext_resource type="Texture2D" uid="uid://bh6rd0mj0kx1q" path="res://3D/Assets/crosshair.png" id="2_j2djp"]
+[ext_resource type="PackedScene" uid="uid://ch1oc1wyhifk8" path="res://Main/input_handler.tscn" id="3_yxtwv"]
+[ext_resource type="PackedScene" uid="uid://b0qjg5utmg4bs" path="res://Main/player_ui.tscn" id="4_uifs8"]
+[ext_resource type="PackedScene" uid="uid://4g5omwpt48n2" path="res://3D/Scenes/coin3d.tscn" id="5_kf722"]
+[ext_resource type="PackedScene" uid="uid://pbvelnuotvpb" path="res://3D/Scenes/enemy3d.tscn" id="6_ipd1p"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j2djp"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ipd1p"]
+noise = SubResource("FastNoiseLite_j2djp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ufaxi"]
+shader = ExtResource("1_m11fg")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.2
+shader_parameter/fps = 3.0
+shader_parameter/noise = SubResource("NoiseTexture2D_ipd1p")
+
+[sub_resource type="Gradient" id="Gradient_i24qu"]
+offsets = PackedFloat32Array(0.30618, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.273873, 0.273873, 0.273873, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yxtwv"]
+gradient = SubResource("Gradient_i24qu")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_uifs8"]
+panorama = SubResource("GradientTexture2D_yxtwv")
+
+[sub_resource type="Sky" id="Sky_kf722"]
+sky_material = SubResource("PanoramaSkyMaterial_uifs8")
+
+[sub_resource type="Environment" id="Environment_i24qu"]
+background_mode = 2
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_kf722")
+ambient_light_source = 2
+ambient_light_color = Color(0.41598, 0.41598, 0.41598, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i24qu"]
+albedo_texture = ExtResource("1_gjl24")
+uv1_scale = Vector3(15, 15, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_me320"]
+material = SubResource("StandardMaterial3D_i24qu")
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_me320"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="Gradient" id="Gradient_ipd1p"]
+offsets = PackedFloat32Array(0.467626, 1)
+colors = PackedColorArray(0.7, 0.116667, 0, 0.623529, 0.7, 0.116667, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ufaxi"]
+gradient = SubResource("Gradient_ipd1p")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kf722"]
+albedo_color = Color(1, 0.266667, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m11fg"]
+material = SubResource("StandardMaterial3D_kf722")
+size = Vector3(5, 5, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j2djp"]
+size = Vector3(5, 5, 5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kf722"]
+radius = 8.0
+height = 16.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_m11fg"]
+radius = 8.0
+
+[node name="World" type="Node3D"]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+material = SubResource("ShaderMaterial_ufaxi")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(960, 540)
+render_target_update_mode = 4
+
+[node name="Crosshair" type="TextureRect" parent="SubViewportContainer/SubViewport"]
+custom_minimum_size = Vector2(64, 64)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_j2djp")
+expand_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport"]
+environment = SubResource("Environment_i24qu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(0.726814, -0.617112, 0.301519, 0, 0.438998, 0.898488, -0.686834, -0.653034, 0.31907, 0, 8.64576, 2.84454)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport"]
+mesh = SubResource("PlaneMesh_me320")
+skeleton = NodePath("../../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/StaticBody3D"]
+shape = SubResource("BoxShape3D_me320")
+
+[node name="Player" parent="SubViewportContainer/SubViewport" instance=ExtResource("2_i24qu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5858, 0)
+
+[node name="Coin" parent="SubViewportContainer/SubViewport" instance=ExtResource("5_kf722")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75288, 1.52755, -5.93511)
+
+[node name="Coin2" parent="SubViewportContainer/SubViewport" instance=ExtResource("5_kf722")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.20858, 1.52755, -8.92104)
+
+[node name="Coin3" parent="SubViewportContainer/SubViewport" instance=ExtResource("5_kf722")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.0029, 1.52755, -11.4784)
+
+[node name="Enemy" parent="SubViewportContainer/SubViewport" instance=ExtResource("6_ipd1p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.40194, 1.86878, -5.18214)
+
+[node name="InputHandler" parent="SubViewportContainer/SubViewport" instance=ExtResource("3_yxtwv")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport"]
+
+[node name="PlayerUI" parent="SubViewportContainer/SubViewport/CanvasLayer" instance=ExtResource("4_uifs8")]
+offset_right = 25.0
+offset_bottom = 24.0
+metadata/_edit_use_anchors_ = true
+
+[node name="HitEffect" type="TextureRect" parent="SubViewportContainer/SubViewport/CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ufaxi")
+
+[node name="TestCollider" type="MeshInstance3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3089, 2.5, -11.3371)
+mesh = SubResource("BoxMesh_m11fg")
+skeleton = NodePath("../../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewportContainer/SubViewport/TestCollider"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/TestCollider/StaticBody3D"]
+shape = SubResource("BoxShape3D_j2djp")
+
+[node name="TestCollider2" type="MeshInstance3D" parent="SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2669, -2.13449, 10.7765)
+mesh = SubResource("SphereMesh_kf722")
+skeleton = NodePath("../../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SubViewportContainer/SubViewport/TestCollider2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/TestCollider2/StaticBody3D"]
+shape = SubResource("SphereShape3D_m11fg")

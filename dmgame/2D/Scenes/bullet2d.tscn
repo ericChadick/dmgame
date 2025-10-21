@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtrsgvp6vsifd"]
+
+[ext_resource type="Texture2D" uid="uid://dsvbmvsldodmy" path="res://2D/Assets/bullet2d.png" id="1_inxmc"]
+[ext_resource type="Script" uid="uid://dbqfj34ug2e0o" path="res://2D/Scripts/bullet_2d.gd" id="1_sy74i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inxmc"]
+size = Vector2(32, 10)
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1_sy74i")
+speed = 1000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_inxmc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_inxmc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
